@@ -6,11 +6,11 @@ Dreizehntes Stück der Konzepte-Reihe **„Umstauen: Untergrenze und Suche“** 
 
 ## Warum dieses Problem
 
-In der Praxis kennt man die Abholreihenfolge selten genau: Man weiß, dass ein Container „diese Woche“ oder „im nächsten Zug“ abgeholt wird, nicht in welcher Minute. Die Frage, was **frühe Information** wert ist, lässt sich hier genau messen. Ergebnis: Das Nichtwissen kostet in den kleinen Zellen (4 × 3, 4 × 4) **wenige Hübe** und braucht nur eine **kurze Vorschau**. Bei 4 × 4 Containern und Gruppen aus 6 Nummern braucht die Regel mit reiner Gruppenkenntnis im Mittel 13,11 statt 11,31 Hübe (+16 %); mit der Vorschau auf **zwei** Abrufe 11,89, das sind etwa zwei Drittel der Lücke weniger (68 % in diesen 200 Buchten, Streuung etwa ±8 Prozentpunkte), ab **vier** sind es über 90 %. Dort sinkt der Grenznutzen schnell. Bei **vielen Stapeln** ist das Nichtwissen fast egal (8 × 3, Gruppen aus 6: +4 %), wie in Stück 10: Die große Mehrheit der Blocker findet einen sicheren Stapel (in 8 × 3 rund 88 %). Und bei **Gleichstand** der Schlüssel ist **Vorsicht** viel besser als Vertrauen (12,27 gegen 14,06 Hübe).
+In der Praxis kennt man die Abholreihenfolge selten genau: Man weiß, dass ein Container „diese Woche“ oder „im nächsten Zug“ abgeholt wird, nicht in welcher Minute. Die Frage, was **frühe Information** wert ist, lässt sich hier genau messen. Ergebnis: Das Nichtwissen kostet in den kleinen Zellen (4 × 3, 4 × 4) **wenige Hübe** und braucht nur eine **kurze Vorschau**. Bei 4 × 4 Containern und Gruppen aus 6 Nummern braucht die Regel mit reiner Gruppenkenntnis im Mittel 13,11 statt 11,31 Hübe (+16 %); mit der Vorschau auf **zwei** Abrufe 11,89, das sind etwa zwei Drittel der Lücke weniger (68 % in diesen 200 Buchten, Streuung etwa ±8 Prozentpunkte), ab **vier** sind es über 90 %. Dort sinkt der Grenznutzen schnell. Bei **vielen Stapeln** ist das Nichtwissen fast egal (8 × 3, Gruppen aus 6: +4 %), wie in Stück 10: Die große Mehrheit der Blocker findet einen sicheren Stapel (in 8 × 3 bei voller Information rund 88 %, mit Gruppen aus 6 ohne Vorschau noch 79 % nach den Schlüsseln der Regel). Und bei **Gleichstand** der Schlüssel ist **Vorsicht** viel besser als Vertrauen (12,27 gegen 14,06 Hübe).
 
 ## Modell
 
-**Eigene Konstruktion.** Eine Schranke für die erwartete Umlagerungszahl und eine erwartungswertbasierte Heuristik für unbekannte Abrufreihenfolgen innerhalb von Gruppen untersucht die Literatur (APJOR 2025; aus dem Gedächtnis zugeordnet, **nicht gelesen**); nachgebaut ist sie nicht.
+**Stand der Literatur und eigene Konstruktion.** Das Umstauen mit nur gruppenweise bekannter Abrufreihenfolge untersuchen Galle u. a. als stochastisches Umstauproblem ([The Stochastic Container Relocation Problem, arXiv:1703.04769v2](https://arxiv.org/abs/1703.04769v2)): mit unteren Schranken für die erwartete Zahl der Umlagerungen (die einfachste ist die erwartete Blockerzahl; die Formel ihres Lemmas 2 ist dieselbe wie hier), zwei Heuristiken und einem exakten Baumsuchverfahren. Die schärferen Schranken und das exakte Verfahren sind hier nicht nachgebaut; die Regel der Demo ist mit ihrer Heuristik „Expected MinMax“ verwandt, bricht Gleichstände aber einfacher. Die Vorschau auf die nächsten *k* Abrufe und die Messung ihres Werts sind eine eigene Konstruktion.
 
 - **Gruppen:** Gruppe *j* = die Nummern (*j* − 1)·*g* + 1 bis *j*·*g* (die letzte kürzer). Bekannt ist die Gruppe jedes Containers; die Zuordnung der Nummern innerhalb der Gruppe ist gleichverteilt zufällig (die zufälligen Buchten enthalten sie ohnehin: Die Regel sieht die wahren Nummern nie, nur die Schlüssel).
 - **Vorschau *k*:** Beim Abruf *n* sind die genauen Nummern von *n* bis *n* + *k* bekannt (*k* = 0: nur der aktuelle Abruf). *k* ≥ *N* − 1 und *g* = 1 sind die volle Information.
@@ -85,7 +85,7 @@ Bei Gleichstand ist **Vorsicht** in allen acht Zeilen besser; der Unterschied is
 | 8 × 3, *g* = 4 | 9,22 | 9,26 | 9,95 |
 | 8 × 3, *g* = 6 | 9,28 | 9,26 | 9,95 |
 
-(Alle 16 Zeilen mit den Gruppengrößen 2, 3, 4 und 6 stehen in der App.) Im Mittel über 200 Buchten trifft die erwartete Blockerzahl die Zählung an den wahren Nummern auf **höchstens 0,06 Blocker** (je Bucht weicht sie im Mittel um etwa 0,7 ab); die Formel ist im Test gegen die **vollständige Aufzählung** aller Zuordnungen innerhalb der Gruppen nachgerechnet (7 Fälle, je 12 Buchten).
+(Alle 16 Zeilen mit den Gruppengrößen 2, 3, 4 und 6 stehen in der App.) Im Mittel über 200 Buchten trifft die erwartete Blockerzahl die Zählung an den wahren Nummern auf **höchstens 0,06 Blocker** (je Bucht weicht sie im Mittel um 0,26 bis 0,78 Blocker ab, mit *g* = 2 am wenigsten, mit *g* = 6 am meisten); die Formel ist im Test gegen die **vollständige Aufzählung** aller Zuordnungen innerhalb der Gruppen nachgerechnet (7 Fälle, je 12 Buchten).
 
 **D: Das Optimum bei voller Information** (100 Buchten, Mittel)
 
@@ -97,10 +97,10 @@ Bei Gleichstand ist **Vorsicht** in allen acht Zeilen besser; der Unterschied is
 | Frage | Befund |
 |---|---|
 | **Was kostet das Nichtwissen?** | Wenig: 0,4 % (8 × 3, *g* = 2) bis 16 % (4 × 4, *g* = 6) mehr Hübe als bei voller Information; es wächst mit der Gruppengröße und schrumpft bei gleicher Lagenzahl mit der Stapelzahl. |
-| **Wie schnell sinkt der Wert der Vorschau?** | Schnell: In 4 × 4 mit *g* = 6 holt der erste enthüllte Abruf 0,73 Hübe (40 % der Lücke), der zweite 0,49, der dritte 0,37, der vierte 0,13; ab *k* = 6 bleibt nichts. In größeren Zellen trägt die Vorschau länger. |
+| **Wie schnell sinkt der Wert der Vorschau?** | Schnell: In 4 × 4 mit *g* = 6 holt der erste enthüllte Abruf 0,73 Hübe (40 % der Lücke), der zweite 0,49, der dritte 0,37, der vierte 0,13; bei *k* = 6 fehlen noch 0,02 Hübe, ab *k* = 8 nichts. In größeren Zellen trägt die Vorschau länger. |
 | **Reicht eine Vorschau bis zur Gruppengröße?** | In 4 × 3 und 4 × 4 reicht *k* = *g* für *g* = 4 und 6 (mindestens 92 % der Lücke); bei *g* = 2 und 3 braucht es 3 bis 4 Abrufe, also mehr als *g*. Ab *k* = max(*g*, 4) fehlen höchstens 0,08 Hübe. In 5 × 4 mit *g* = 2 sind 90 % erst ab *k* = 6 geschlossen, bei 8 × 3 erst bei sehr großem *k*. Die Aussage gilt also für kleine Buchten, nicht allgemein. |
 | **Wie geht die Regel bei Gleichstand um?** | Vorsichtig: gleich = unsicher spart 12 bis 21 % Hübe ohne Vorschau, 1 bis 5 % mit zwei Abrufen Vorschau. |
-| **Trifft die Zählung unter Unsicherheit?** | Im Mittel über 200 Buchten ja: die erwartete Blockerzahl liegt höchstens 0,06 neben der Zählung an den wahren Nummern (je Bucht weicht sie im Mittel um etwa 0,7 ab). |
+| **Trifft die Zählung unter Unsicherheit?** | Im Mittel über 200 Buchten ja: die erwartete Blockerzahl liegt höchstens 0,06 neben der Zählung an den wahren Nummern (je Bucht weicht sie im Mittel um 0,26 bis 0,78 Blocker ab). |
 | **Und die Regel selbst?** | Auch bei voller Information liegt sie 1,9 % (4 × 3) und 7,7 % (4 × 4) über dem Optimum (Stück 1): Nichtwissen und Regelfehler addieren sich. |
 
 **Die Bucht von Hand:** (2, 7, 4), (6, 1, 9), (8, 5, 3), Höchsthöhe 5, Gruppen aus 3 Nummern. Die 9 liegt über der 1. Ohne Vorschau sehen Stapel 1 und Stapel 3 gleich aus (früheste mögliche Nummer 2,5, Gleichstand): Die Regel nimmt Stapel 1 und braucht **7** Hübe. Mit **einem** enthüllten Abruf wählt sie Stapel 3 und braucht **5**, das Optimum bei voller Information. Untergrenzen: LB1 3, LB2 4, erwartete Blocker 3.
@@ -113,7 +113,7 @@ Bei Gleichstand ist **Vorsicht** in allen acht Zeilen besser; der Unterschied is
 
 - **Eine Art von Unsicherheit:** nur die Reihenfolge innerhalb von Gruppen (gleichverteilt). Fehlerhafte Abrufmeldungen, Verspätungen und überlappende Gruppen sind nicht gemessen (Verweis auf die Demos zu Vorhersagen und Online-Algorithmen).
 - **Die Regel ist die engste Passung** auf Erwartungsschlüsseln, keine erwartungswertoptimale Strategie; deren Hubzahl ist nicht gerechnet. Verglichen wird mit der Regel bei voller Information und mit dem Optimum bei voller Information (4 × 3, 4 × 4).
-- **Schranke der Literatur nicht nachgebaut,** nur die erwartete Blockerzahl.
+- **Schärfere Schranken der Literatur nicht nachgebaut** (Galle u. a.), nur die erwartete Blockerzahl.
 - **Volle Buchten, restricted, Platz 2** in den Tabellen; kleine Zellen (4 × 3, 4 × 4, 5 × 4, 8 × 3), Gruppen 2, 3, 4, 6; Optimum nur bis 16 Container.
 - **Mittel über 200 Buchten:** Unterschiede unter etwa 0,05 Hüben liegen im Rauschen der Stichprobe.
 
@@ -148,7 +148,7 @@ Bei Gleichstand ist **Vorsicht** in allen acht Zeilen besser; der Unterschied is
 
 ## Bewusst nicht umgesetzt
 
-- **Eine erwartungswertoptimale Strategie** und die Schranke der Literatur.
+- **Eine erwartungswertoptimale Strategie** und die schärferen Schranken von Galle u. a.
 - **Fehlerhafte Vorhersagen** (Verweis auf `vorhersagen-demo`).
 - **Teilgefüllte Buchten** und größere Zellen.
 - **PDF-Export:** nicht vorgesehen.
@@ -170,7 +170,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-104 Tests, rund 160 Sekunden (gemessen auf einem ausgelasteten Rechner).
+106 Tests, rund 160 Sekunden (gemessen auf einem ausgelasteten Rechner).
 
 Gebaut mit Streamlit und Plotly.
 

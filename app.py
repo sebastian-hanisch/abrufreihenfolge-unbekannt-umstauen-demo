@@ -249,7 +249,7 @@ st.markdown(
 |---|---|---|
 | **Eine Art von Unsicherheit** | Nur die Reihenfolge innerhalb von Gruppen ist unbekannt (gleichverteilt zufällig). Fehlerhafte Abrufmeldungen, Verspätungen oder Gruppen, die sich überlappen, sind nicht gemessen. | Vorhersagen und Online-Algorithmen |
 | **Die Regel ist die engste Passung** | Sie nutzt die Erwartung der Schlüssel, ist aber keine erwartungswertoptimale Strategie; deren Hubzahl ist nicht gerechnet. Verglichen wird nur mit dem Optimum bei voller Information. | – |
-| **Die Schranke der Literatur** | Eine Schranke für die erwartete Umlagerungszahl und eine erwartungswertbasierte Heuristik werden in der Literatur untersucht (APJOR 2025; aus dem Gedächtnis zugeordnet, nicht gelesen); nachgebaut ist sie nicht. Hier steht nur die erwartete Blockerzahl. | – |
+| **Die Schranken der Literatur** | Galle u. a. (arXiv:1703.04769v2) geben schärfere untere Schranken für die erwartete Umlagerungszahl, Heuristiken und ein exaktes Verfahren an. Von den Schranken steht hier nur die einfachste, die erwartete Blockerzahl; das exakte Verfahren ist nicht nachgebaut, und die Regel der Demo ist mit ihrer Heuristik „Expected MinMax“ verwandt, bricht Gleichstände aber einfacher. | – |
 | **Volle Buchten, restricted, Platz 2** | Teilgefüllte Buchten, andere Höhen und freies Umlagern ändern die Zahlen. | Stück 3, 10 |
 | **Feste Seeds, kleine Zellen** | 200 Buchten je Zelle, 100 beim Optimum; Zellen 4 × 3, 4 × 4, 5 × 4, 8 × 3 und Gruppen 2, 3, 4, 6. | – |
 """
@@ -272,7 +272,7 @@ with st.expander("📐 Mathematische Formulierung"):
 $$\mathbb{E}[\text{LB1}] = \sum_c \begin{cases} 1 & \text{früherer Gruppe unter } c \\ m_c/(m_c + 1) & \text{sonst.}\end{cases}$$
 Das ist der Erwartungswert der Zählung aus Stück 2 über die zufälligen Reihenfolgen innerhalb der Gruppen (im Test an allen Zuordnungen kleiner Buchten nachgerechnet).
 
-**Literatur.** Eine Schranke für die erwartete Umlagerungszahl und eine erwartungswertbasierte Heuristik für unbekannte Abrufreihenfolgen innerhalb von Gruppen (APJOR 2025) sind aus dem Gedächtnis zugeordnet, nicht gelesen. Die Zahlen hier sind eigene Messungen.
+**Literatur.** Galle, Borjian Boroujeni, Manshadi, Barnhart und Jaillet, „The Stochastic Container Relocation Problem“ ([arXiv:1703.04769v2](https://arxiv.org/abs/1703.04769v2)): Die erwartete Blockerzahl ist dort die einfachste untere Schranke für die erwartete Zahl der Umlagerungen, ihre Formel (Lemma 2) ist dieselbe wie oben. Die Zahlen hier sind eigene Messungen.
         """
     )
 

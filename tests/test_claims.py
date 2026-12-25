@@ -4,8 +4,10 @@ Alle Größen sind deterministisch (feste Seeds, Zählungen, keine Zeiten) und m
 
 import pytest
 
+import uas_algorithm as A
 import uas_constants as C
 import uas_evaluation as ev
+from uas_scenario import make_bay, max_height
 
 
 def _b():
@@ -87,3 +89,34 @@ def test_a_fresh_recomputation_of_a_tie_cell_and_the_exact_cell_reproduces_the_s
     ks = ev.effective_ks(12)
     fresh = ev.curve_stats(ev.bay_rows(4, 3, C.DEFAULT_EXTRA, 6, ks, range(C.EXACT_BAYS), True, 400_000), ks)
     assert fresh == _b()["exakt"]["4,3"]
+
+
+def test_the_share_of_blockers_that_find_a_safe_stack_in_8x3():
+    def share(group):
+        moves = safe = 0
+        for seed in range(C.CURVE_BAYS):
+            bay = make_bay(8, 3, seed)
+            stacks = [list(s) for s in bay]
+            for n in range(1, 25):
+                src = next(i for i, s in enumerate(stacks) if n in s)
+                while stacks[src][-1] != n:
+                    c = stacks[src].pop()
+                    cands, dest = A.choose_destination(stacks, src, c, n, 0, group, 24, max_height(3, C.DEFAULT_EXTRA))
+                    safe += next(x["safe"] for x in cands if x["stack"] == dest)
+                    moves += 1
+                    stacks[dest].append(c)
+                stacks[src].pop()
+        return safe / moves
+
+    assert share(1) == pytest.approx(0.878, abs=0.001) and share(6) == pytest.approx(0.790, abs=0.001)      # volle Information / Gruppen aus 6 ohne Vorschau
+
+
+def test_the_mean_deviation_of_the_expected_blockers_per_bay():
+    def mean_dev(stacks, layers, group):
+        devs = [abs(A.expected_blockers(make_bay(stacks, layers, seed), group) - A.lb1(A.autopop(make_bay(stacks, layers, seed))[0])) for seed in range(C.CURVE_BAYS)]
+        return sum(devs) / len(devs)
+
+    devs = {(s, l, g): mean_dev(s, l, g) for s, l in C.CURVE_CELLS for g in C.CURVE_GROUPS}
+    assert min(devs.values()) == pytest.approx(0.26, abs=0.005) and max(devs.values()) == pytest.approx(0.78, abs=0.006)
+    for s, l in C.CURVE_CELLS:
+        assert devs[s, l, 2] == min(devs[s, l, g] for g in C.CURVE_GROUPS) and devs[s, l, 6] == max(devs[s, l, g] for g in C.CURVE_GROUPS)
