@@ -69,6 +69,17 @@ Weiter unten: die Abschnitte **🔬 Experiment** (eine Bucht von Hand, der Wert 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorschau-beim-stapeln-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Container stehen in Stapeln und werden nacheinander abgeholt. Liegt der gesuchte nicht oben, muss man die darüber umsetzen. Hier weiß man aber nicht genau, in welcher Reihenfolge abgeholt wird. Man kennt nur Gruppen, etwa wer früh und wer spät kommt. Eine Vorschau verrät die nächsten Abholungen. Die Demo setzt um nach einer einfachen Regel und zählt, wie viel Mehrarbeit das Nichtwissen kostet und wie viel davon eine Vorschau wegnimmt. In ihren Lagern mit vier Stapeln hilft schon eine kurze Vorschau viel. Bei vielen Stapeln macht das Nichtwissen wenig aus. Die Lager sind zufällig erzeugt, an einem echten Terminal wurde nichts gemessen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/vorschau-beim-stapeln-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So wird gemessen", expanded=True):
     st.markdown(
         """
@@ -258,6 +269,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorschau-beim-stapeln-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine volle Bucht mit $N$ Containern, deren wahre Abrufnummern $1, \dots, N$ sind. Bekannt ist nur, zu welcher Gruppe von $g$ aufeinanderfolgenden Nummern ein Container gehört, dazu eine Vorschau auf die nächsten $k$ Abrufe. Gesucht ist, wie viele Hübe die Regel der engsten Passung dann braucht, verglichen mit voller Information.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N$ | Zahl der Container (Abrufnummern $1, \dots, N$, kleiner = früher) |
+| $g$ | Gruppengröße: so viele aufeinanderfolgende Abrufe bilden eine Gruppe |
+| $n$ | Nummer des gerade laufenden Abrufs |
+| $k$ | Vorschau: die Nummern $n$ bis $n + k$ sind ihren Containern zugeordnet bekannt |
+| $U_j$ | noch mögliche Nummern eines nicht enthüllten Containers der Gruppe $j$ |
+| $\kappa$ | Schlüssel eines Containers: Mittelwert von $U_j$, bei bekannter Nummer die Nummer selbst |
+| $\bar H(k)$, $\bar H_\infty$ | mittlere Hubzahl bei Vorschau $k$ und bei voller Information |
+| $m_c$ | Zahl der Container derselben Gruppe unter Container $c$ |
+| $\text{LB1}$ | Zahl der Blocker, also der Container über einem früher abzurufenden |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/vorschau-beim-stapeln-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** volle Bucht mit $N$ Containern, wahre Abrufnummern $1, \dots, N$; Gruppengröße $g$: Gruppe $j = \{(j-1)g + 1, \dots, jg\}$ (die letzte ist kürzer). Die Regel kennt die Gruppe jedes Containers; innerhalb der Gruppe ist die Zuordnung der Nummern zu den Containern gleichverteilt zufällig.
